@@ -87,6 +87,12 @@ spec:
 ```
 
 Test
+DNS convention:
+```
+http://<service-name>.<namespace>/<path>
+```
+
+Run:
 ```
 while sleep 1; do k exec deploy/ratings-v1 -- curl -s "http://istio-ingress.istio-ingress/productpage" | grep -o "<title>.*</title>"; done
 ```
@@ -95,6 +101,17 @@ Port forward
 ```
 k -n istio-ingress port-forward svc/istio-ingress 8080:80
 ```
+
+## Access observability dashboards
+
+Run these port-forwards in separate terminals:
+
+```
+kubectl --context colima -n istio-system port-forward svc/kiali 20001:20001
+kubectl --context colima -n monitoring port-forward svc/kube-prometheus-stack-grafana 3000:80
+```
+
+Open Kiali at `http://localhost:20001/kiali/` and Grafana at `http://localhost:3000`.
 
 ## Additional K8s Gateway CRDs
 Install Kubernetes Gateway CRDs, which don’t come installed by default on most Kubernetes clusters.
