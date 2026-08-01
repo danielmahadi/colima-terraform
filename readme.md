@@ -87,7 +87,7 @@ spec:
 ```
 
 Test
-DNS convention
+DNS convention:
 ```
 http://<service-name>.<namespace>/<path>
 ```
